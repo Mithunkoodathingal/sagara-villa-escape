@@ -32,3 +32,7 @@ use the editor.
 ## Site configuration
 
 - Keep every client-editable contact, map, analytics, SEO, delivery, and legal value in `src/config/siteConfig.ts`; one central file prevents inconsistent public details.
+
+## Image portability
+
+- Keep the Sagara logo and villa photos source-controlled in `public/images/`, referenced by `/images/...` paths in site configuration, so static hosting does not depend on platform asset URLs.

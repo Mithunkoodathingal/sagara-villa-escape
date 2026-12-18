@@ -1,14 +1,7 @@
-import logoAsset from "@/assets/sagara-logo.png.asset.json";
-import bedroomAsset from "@/assets/villa-bedroom.webp.asset.json";
-import exteriorAsset from "@/assets/villa-exterior-pool.webp.asset.json";
-import livingAsset from "@/assets/villa-living-dining.webp.asset.json";
-import courtyardAsset from "@/assets/villa-pool-courtyard.webp.asset.json";
-import privatePoolAsset from "@/assets/villa-private-pool.webp.asset.json";
-
 export const siteConfig = {
   name: "Sagara Villa Group",
   logo: {
-    url: logoAsset.url,
+    url: "/images/sagara-logo.png",
     width: 550,
     height: 155,
   },
@@ -28,31 +21,31 @@ export const siteConfig = {
     intervalMs: 5000,
     slides: [
       {
-        url: courtyardAsset.url,
+        url: "/images/villa-pool-courtyard.webp",
         width: 1672,
         height: 941,
         alt: "Private villa courtyard with a turquoise pool and sun loungers",
       },
       {
-        url: livingAsset.url,
+        url: "/images/villa-living-dining.webp",
         width: 1698,
         height: 926,
         alt: "Open-plan villa living room, dining area and kitchen",
       },
       {
-        url: exteriorAsset.url,
+        url: "/images/villa-exterior-pool.webp",
         width: 1672,
         height: 941,
         alt: "Island villa exterior opening onto a private swimming pool",
       },
       {
-        url: privatePoolAsset.url,
+        url: "/images/villa-private-pool.webp",
         width: 1672,
         height: 941,
         alt: "Private pool framed by tropical palms and elegant villa doors",
       },
       {
-        url: bedroomAsset.url,
+        url: "/images/villa-bedroom.webp",
         width: 1600,
         height: 900,
         alt: "Warm island villa bedroom with timber details and woven lighting",
