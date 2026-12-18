@@ -1,29 +1,75 @@
-# Welcome to your Lovable project
+# Sagara Villa Group
 
-This project was built with [Lovable](https://lovable.dev).
+A minimal, responsive single-page website for Sagara Villa Group in Gili Trawangan, Indonesia. It uses React, TypeScript, Vite, TanStack Start, and Tailwind CSS, with no database, authentication, admin area, or backend application logic.
 
-## Build with Lovable
+## Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Five optimized client-supplied villa photographs with smooth fade transitions.
+- Automatic slideshow every five seconds, touch/swipe navigation, manual slide controls, pause/play, and reduced-motion support.
+- Centered brand header that fades away five seconds after the loading screen.
+- WhatsApp and email enquiry links using centralized contact settings.
+- Floating WhatsApp contact button.
+- Configurable exact Google Maps pin, GA4 measurement ID, canonical URL, and approved legal footer text.
+- SEO and social metadata, branded favicon, and branded loading screen.
+- Static prerendering for deployment to static hosting.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Central configuration
 
-## Development
+Edit `src/config/siteConfig.ts` to change:
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- Project name and logo.
+- WhatsApp number and pre-filled enquiry message.
+- Email address and subject.
+- Exact Google Maps URL.
+- Hero images and slideshow interval.
+- Construction status and expected delivery.
+- Google Analytics 4 Measurement ID.
+- Canonical URL, SEO title, and description.
+- Client-approved legal footer wording.
+
+The WhatsApp number may include spaces, hyphens, and a leading `+`; the site converts it to the digits required by `https://wa.me/`. The map link and legal footer remain inactive until valid client-supplied values are added. Analytics loads only when a valid `G-...` Measurement ID is configured.
+
+## Local development
+
+Install [Bun](https://bun.sh/), then run:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+Open the local URL printed by Vite.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Checks
+
+```sh
+bun run test --maxWorkers=2
+bun run lint
+```
+
+## Production build
+
+```sh
+bun run build
+```
+
+The index page is prerendered to static HTML using [TanStack Start static prerendering](https://tanstack.com/start/latest/docs/framework/react/guide/static-prerendering). Static hosting output is written to `dist/client`.
+
+## Render Static Site deployment
+
+1. Push this repository to GitHub or GitLab and create a **Static Site** in Render.
+2. Set the build command to:
+
+   ```sh
+   npm install && npm run build
+   ```
+
+3. Set the publish directory to:
+
+   ```text
+   dist/client
+   ```
+
+4. Deploy and open the Render URL. The site consists only of static HTML, CSS, JavaScript, images, and fonts; no web service or environment variables are required.
+
+After deployment, add the final public URL to `seo.canonicalUrl` in `src/config/siteConfig.ts` and rebuild. Add only the exact client-supplied Google Maps pin and client-approved analytics and legal values.
